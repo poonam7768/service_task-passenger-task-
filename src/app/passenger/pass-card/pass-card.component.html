@@ -1,0 +1,32 @@
+
+
+<mat-card class="mb-3">
+    <mat-card-title>
+        <div class="form-group fullnamecontrol" [ngClass]="{
+            checkIn : passObj.checkIn,
+           fullnamecontrol : !isInEditMode
+        }">
+       <input #fullname [value]="passObj.fullname" [disabled]="!isInEditMode"
+        type="text" class="form-control">    
+    </div>
+    </mat-card-title>
+
+    <mat-card-content>
+        <p>
+            check In Date : {{passObj.checkInDate ? (passObj.checkInDate | date) : 'Not checked yet' }}
+        </p>
+
+        <p>children : {{passObj.children ? passObj.children.length : 0}}</p>
+    </mat-card-content>
+    <mat-divider></mat-divider>
+    <mat-card-actions class="d-flex justify-content-between">
+      <button mat-raised-button *ngIf="!isInEditMode" (click)="isInEditMode=true" color="primary">Edit</button>
+
+        <button (click)="onUpdate()" mat-raised-button *ngIf="isInEditMode" color="primary">Done</button>
+
+        <button (click)="onRemove()" 
+        [disabled]="isInEditMode" mat-raised-button
+         color="warn">Remove</button>
+
+    </mat-card-actions>
+</mat-card>
